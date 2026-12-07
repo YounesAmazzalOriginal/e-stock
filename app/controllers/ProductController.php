@@ -18,13 +18,13 @@ class ProductController
         return $this->product->getById($id);
     }
 
-    public function create(): bool
+    public function create(string $name, string $category, float $price, int $quantity): bool
     {
-        return $this->product->create();
+        return $this->product->create($name, $category, $price, $quantity);
     }
-    public function update(int $id): bool
+    public function update($id, $name, $category, $price, $quantity): bool
     {
-        return $this->product->update($id);
+        return $this->product->update($id, $name, $category, $price, $quantity);
     }
     public function delete(int $id): bool
     {
