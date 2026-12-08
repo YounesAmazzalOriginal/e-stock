@@ -1,19 +1,12 @@
-<?php
-class Product
-{
-    private PDO $conn;
-    private string $name;
-    private string $category;
-    private float $price;
-    private int $quantity;
 
-    public function __construct(PDO $conn, $name, $category, $price, $quantity)
+<?php
+    class Product
     {
-        $this->conn     = $conn;
-        $this->name     = $name;
-        $this->category = $category;
-        $this->price    = $price;
-        $this->quantity = $quantity;
+    private PDO $conn;
+
+    public function __construct(PDO $conn)
+    {
+        $this->conn = $conn;
     }
 
     public function getAll(): array
@@ -27,19 +20,21 @@ class Product
 
     public function getById(int $id): array | false
     {
-        // array|false : return false if id doesnt exist
         $sql  = "SELECT * FROM products WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
 
-    public function create(): bool
-    {
+    public function create(
+        string $name,
+        string $category,
+        float $price,
+        int $quantity
+    ): bool {
         $sql  = "INSERT INTO products (name, category, price, quantity) VALUES (?,?,?,?)";
         $stmt = $this->conn->prepare($sql);
-        $stmt->execute([$this->name, $this->category, $this->price, $this->quantity]);
-        return $stmt->execute([$this->name, $this->category, $this->price, $this->quantity]);
+        return $stmt->execute([$name, $category, $price, $quantity]);
     }
 
     public function delete(int $id): bool
@@ -49,13 +44,26 @@ class Product
         return $stmt->execute([$id]);
     }
 
-    public function update(int $id): bool
-    {
+    public function update(
+        int $id,
+        string $name,
+        string $category,
+        float $price,
+        int $quantity
+    ): bool {
         $sql = "UPDATE products
         SET name = ?, category = ?,
         price = ?, quantity = ?
         WHERE id = ?";
+
         $stmt = $this->conn->prepare($sql);
-        return $stmt->execute([$this->name, $this->category, $this->price, $this->quantity, $id]);
+
+        return $stmt->execute([
+            $name,
+            $category,
+            $price,
+            $quantity,
+            $id,
+        ]);
     }
 }

@@ -8,11 +8,12 @@ class Stock
         $this->conn = $conn;
     }
 
-    public function getAll(): bool
+    public function getAll(): array
     {
         $sql  = "SELECT * FROM products";
         $stmt = $this->conn->prepare($sql);
-        return $stmt->execute();
+        $stmt->execute();
+        return $stmt->fetchAll();
     }
     public function getByProductId(int $productId): array | false
     {
@@ -30,5 +31,34 @@ class Stock
         return $stmt->execute([$quantity, $productId]);
     }
 
-    public function 
+    public function removeQuantity(int $productId, int $quantity): bool
+    {
+        if ($quantity < 1) {
+            return false;
+        }
+        $sql  = "UPDATE products SET quantity = quantity - ? WHERE id = ? AND quantity >= ?";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([$quantity, $productId, $quantity]);
+    }
+
+    public function updateQuantity(int $productId, int $quantity): bool
+    {
+        if ($quantity < 0) {
+            return false;
+        }
+        $sql  = "UPDATE products SET quantity = ? WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([$quantity, $productId]);
+    }
+
+    public function getTotalQuantity(int $productId): int
+    {
+        $sql  = "SELECT quantity FROM products WHERE id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$productId]);
+        $product = $stmt->fetch();
+
+        // if ()
+        return (int) $product["quantity"];
+    }
 }

@@ -18,6 +18,6 @@ class AuthController
     }
     public function logout(): void
     {
-        return $this->user->logout();
+        $this->user->logout();
     }
 }
