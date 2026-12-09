@@ -1,7 +1,7 @@
 
 <?php
     $page_title = "Stock";
-    
+
     require_once "../config/database.php";
 
     require_once "../app/models/Auth.php";
@@ -32,11 +32,10 @@
     $stockController   = new StockController($conn);
     $userController    = new UserController($conn);
 
-
     // Search
-    $search_stock = $_GET["search_stock"] ?? "";
+    $search_stock    = $_GET["search_stock"] ?? "";
     $category_filter = $_GET["category_filter"] ?? "";
-    $sort_stock = $_GET["sort_stock"] ?? "";
+    $sort_stock      = $_GET["sort_stock"] ?? "";
 
 ?>
 
@@ -48,7 +47,7 @@
 <body class="bg-background text-text">
     <?php include_once "../includes/nav.php"; ?>
 
-    
+
     <form method="get" class="bg-surface p-5 rounded-xl mt-8 mx-auto flex flex-wrap items-center gap-4 w-[90%]">
 
         <!-- Search -->
@@ -60,7 +59,7 @@
                 name="search_stock"
                 placeholder="Search products..."
                 class="w-full bg-background border border-border rounded-lg px-5 py-3 outline-none focus:border-primary"
-                
+
             >
         </div>
 
@@ -68,7 +67,7 @@
         <select
             name="category_filter"
             class="bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
-            
+
         >
             <option value="">All Categories</option>
             <option value="Informatique">Informatique</option>
@@ -92,7 +91,7 @@
             Search
         </button>
 
-    </form> 
+    </form>
     <div class="w-[90%] mx-auto mt-10 bg-surface border border-border rounded-xl overflow-hidden">
         <div class="px-6 py-5 border-b border-border flex items-center justify-between">
             <div>
@@ -101,7 +100,7 @@
             </div>
 
             <span class="text-sm text-muted">
-                <?= count($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock)) ?> products
+                <?php echo count($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock)) ?> products
             </span>
         </div>
 
@@ -120,44 +119,44 @@
 
                 <tbody class="divide-y divide-border">
 
-                    <?php foreach($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
+                    <?php foreach ($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
 
                         <tr class="hover:bg-background/40 transition-colors duration-200">
 
                             <td class="px-6 py-4">
                                 <span class="font-medium text-text">
-                                    <?= htmlspecialchars($product["name"]) ?>
+                                    <?php echo htmlspecialchars($product["name"]) ?>
                                 </span>
                             </td>
 
                             <td class="px-6 py-4">
                                 <span class="text-sm text-muted">
-                                    <?= htmlspecialchars($product["category"]) ?>
+                                    <?php echo htmlspecialchars($product["category"]) ?>
                                 </span>
                             </td>
 
                             <td class="px-6 py-4">
                                 <span class="font-medium tabular-nums">
-                                    <?= (float)$product["price"] ?>
+                                    <?php echo (float)$product["price"] ?>
                                 </span>
                                 <span class="text-xs text-muted">MAD</span>
                             </td>
 
                             <td class="px-6 py-4">
                                 <span class="font-medium tabular-nums">
-                                    <?= (int)$product["quantity"] ?>
+                                    <?php echo (int)$product["quantity"] ?>
                                 </span>
                                 <span class="text-xs text-muted">units</span>
                             </td>
 
                             <td class="px-6 py-4">
-                                <?php if ((int)$product["quantity"] === 0): ?>
+                                <?php if ((int) $product["quantity"] === 0): ?>
                                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-danger/10 text-danger">
                                         <span class="w-1.5 h-1.5 rounded-full bg-danger"></span>
                                         Out of Stock
                                     </span>
 
-                                <?php elseif ((int)$product["quantity"] <= 5): ?>
+                                <?php elseif ((int) $product["quantity"] <= 5): ?>
                                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-warning/10 text-warning">
                                         <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
                                         Low Stock

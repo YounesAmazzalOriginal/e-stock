@@ -15,6 +15,13 @@ class User
         $stmt->execute();
         return $stmt->fetchAll();
     }
+    public function getUsersByRole(string $role): array
+    {
+        $sql  = "SELECT id, email, role FROM users WHERE role = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$role]);
+        return $stmt->fetchAll();
+    }
 
     public function getById(int $id): array | false
     {
@@ -38,7 +45,7 @@ class User
     }
     public function delete(int $id): bool
     {
-        $sql  = "DELETE FROM users WHERE id=?";
+        $sql  = "DELETE FROM users WHERE id = ?";
         $stmt = $this->conn->prepare($sql);
         return $stmt->execute([$id]);
     }

@@ -12,6 +12,10 @@ class UserController
     {
         return $this->user->getAll();
     }
+    public function getUsersByRole(string $role): array
+    {
+        return $this->user->getUsersByRole($role);
+    }
     public function show(int $id): array | false
     {
         return $this->user->getById($id);
