@@ -32,5 +32,9 @@ class StockController
     {
         return $this->stock->getTotalQuantity($productId);
     }
+    public function getFilteredProducts(string $name, string $category, string $sort): array
+    {
+        return $this->stock->getFilteredProducts($name, $category, $sort);
+    }
 
 }

@@ -2,20 +2,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>E-Stock Pro</title>
+<title>
+    <?= htmlspecialchars($page_title ?? "E-Stock Pro") ?> | E-Stock Pro
+</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
 <style type="text/tailwindcss">
     @theme {
-        --color-primary: #607d70;
-        --color-background: #f3f2ed;
-        --color-surface: #ffffff;
-        --color-text: #292f2c;
-        --color-muted: #858b84;
+       --color-background: #0B1220;
+        --color-surface: #151F30;
+        --color-primary: #38BDF8;
+        --color-text: #F1F5F9;
+        --color-muted: #94A3B8;
+        --color-border: #263449;
+
+        --color-success: #34D399;
+        --color-warning: #FBBF24;
+        --color-danger: #FB7185;
+        --color-info: #818CF8;
+
+        --font-main: "Inter", sans-serif;
     }
 </style>
 
 <!-- javascript -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
 <script defer src="assets/js/dashboard.js"></script>
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/5166/5166961.png">

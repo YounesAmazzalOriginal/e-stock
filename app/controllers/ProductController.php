@@ -30,4 +30,8 @@ class ProductController
     {
         return $this->product->delete($id);
     }
+    public function getCategoryStats(): array
+    {
+        return $this->product->getCategoryStats();
+    }
 }

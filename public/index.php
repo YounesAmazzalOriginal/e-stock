@@ -1,7 +1,7 @@
 
 <?php
+    $page_title = "Home";
 
-    // Load configuration and classes
     require_once "../config/database.php";
 
     require_once "../app/models/Auth.php";
@@ -35,9 +35,7 @@
 ?>
 
 <script>
-    let total_products = <?php echo count($productController->index()); ?>;
-    let total_stock = <?php echo array_sum(array_column($stockController->index(), "quantity")); ?>;
-    let total_users = <?php echo count($userController->index()); ?>;
+    let category_stats = <?php echo json_encode($productController->getCategoryStats()); ?>;
 </script>
 
 <!DOCTYPE html>
@@ -45,43 +43,55 @@
 <head>
     <?php require_once "../includes/head.php"; ?>
 </head>
-<body class="bg-background">
+<body class="bg-background text-text">
     <?php include_once "../includes/nav.php"; ?>
 
-    <section>
-        <div>
+
+    <section class="flex flex-wrap items-center justify-center gap-10 mt-10">
+
+        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Products: <?php echo count($productController->index()); ?>
             </h1>
-            <div class="w-64 h-40">
-                <canvas id="total_products"></canvas>
-            </div>
         </div>
 
-        <div>
+        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Stock: <?php
-                                 echo array_sum(array_column($stockController->index(), "quantity"));
-                             ?>
+                    echo array_sum(array_column($stockController->index(), "quantity"));
+                ?>
             </h1>
-            <div class="w-64 h-40">
-                <canvas id="total_stock"></canvas>
-            </div>
-
         </div>
 
-        <div>
+        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Users: <?php echo count($userController->index()); ?>
             </h1>
-            </div>
-            <div class="w-64 h-40">
-                <canvas id="total_users"></canvas>
-            </div>
-
         </div>
-    </section>
 
+        <div class="bg-surface basis-full md:basis-[80%] lg:basis-[80%] px-5 md:px-10 py-4 flex flex-col gap-6 rounded-xl">
+            <div class="flex items-center justify-between">
+                <h1>Categories & quantities</h1>
+                <select
+                    id="graph_type"
+                    class="bg-background w-fit border border-border rounded-lg px-4 py-3 text-sm outline-none"
+                >
+                    <option value="bar">Bar</option>
+                    <option value="line">Line</option>
+                    <option value="pie">Pie</option>
+                    <option value="doughnut">Doughnut</option>
+                    <option value="polarArea">Polar Area</option>
+                    <option value="radar">Radar</option>
+                </select>
+            </div>
+
+            <div class="w-full h-64 md:h-80">
+                <canvas id="category_stats"></canvas>
+            </div>
+        </div>
+
+    </section>
+    
 
 </body>
 </html>

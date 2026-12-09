@@ -57,8 +57,34 @@ class Stock
         $stmt = $this->conn->prepare($sql);
         $stmt->execute([$productId]);
         $product = $stmt->fetch();
-
-        // if ()
         return (int) $product["quantity"];
+    }
+
+    public function getFilteredProducts(string $name, string $category, string $sort): array
+    {
+        $sql = "SELECT * FROM products WHERE 1=1";
+        $params = [];
+
+        if ($name !== "") {
+            $sql .= " AND name LIKE ?";
+            $params[] = "%$name%";
+        }
+
+        if ($category !== "") {
+            $sql .= " AND category = ?";
+            $params[] = $category;
+        }
+
+
+        if ($sort === "price_asc") {
+            $sql .= " ORDER BY price ASC";
+        } elseif ($sort === "price_desc") {
+            $sql .= " ORDER BY price DESC";
+        }
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute($params);
+
+        return $stmt->fetchAll();
     }
 }

@@ -1,0 +1,185 @@
+
+<?php
+    $page_title = "Stock";
+    
+    require_once "../config/database.php";
+
+    require_once "../app/models/Auth.php";
+    require_once "../app/models/Product.php";
+    require_once "../app/models/Stock.php";
+    require_once "../app/models/User.php";
+
+    require_once "../app/controllers/AuthController.php";
+    require_once "../app/controllers/ProductController.php";
+    require_once "../app/controllers/StockController.php";
+    require_once "../app/controllers/UserController.php";
+
+    // Database connection
+    $database = new Database(
+    "localhost",
+    "root",
+    "",
+    3306,
+    "stock_db",
+    "utf8mb4"
+    );
+
+    $conn = $database->getConnection();
+
+    // Controllers
+    $authController    = new AuthController($conn);
+    $productController = new ProductController($conn);
+    $stockController   = new StockController($conn);
+    $userController    = new UserController($conn);
+
+
+    // Search
+    $search_stock = $_GET["search_stock"] ?? "";
+    $category_filter = $_GET["category_filter"] ?? "";
+    $sort_stock = $_GET["sort_stock"] ?? "";
+
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <?php require_once "../includes/head.php"; ?>
+</head>
+<body class="bg-background text-text">
+    <?php include_once "../includes/nav.php"; ?>
+
+    
+    <form method="get" class="bg-surface p-5 rounded-xl mt-8 mx-auto flex flex-wrap items-center gap-4 w-[90%]">
+
+        <!-- Search -->
+        <div class="relative flex-1 min-w-52">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted"></i>
+
+            <input
+                type="text"
+                name="search_stock"
+                placeholder="Search products..."
+                class="w-full bg-background border border-border rounded-lg px-5 py-3 outline-none focus:border-primary"
+                
+            >
+        </div>
+
+        <!-- Category Filter -->
+        <select
+            name="category_filter"
+            class="bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
+            
+        >
+            <option value="">All Categories</option>
+            <option value="Informatique">Informatique</option>
+            <option value="Accessoires">Accessoires</option>
+            <option value="Audio">Audio</option>
+        </select>
+
+        <select
+            name="sort_stock"
+            class="bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
+        >
+            <option value="">Sort By</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+        </select>
+
+        <button
+            type="submit"
+            class="px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
+        >
+            Search
+        </button>
+
+    </form> 
+    <div class="w-[90%] mx-auto mt-10 bg-surface border border-border rounded-xl overflow-hidden">
+        <div class="px-6 py-5 border-b border-border flex items-center justify-between">
+            <div>
+                <h2 class="text-lg font-semibold">Inventory</h2>
+                <p class="text-sm text-muted mt-1">Manage and monitor your products</p>
+            </div>
+
+            <span class="text-sm text-muted">
+                <?= count($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock)) ?> products
+            </span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+
+                <thead>
+                    <tr class="bg-background/50 text-muted text-xs uppercase tracking-wider">
+                        <th class="px-6 py-4 font-medium">Product</th>
+                        <th class="px-6 py-4 font-medium">Category</th>
+                        <th class="px-6 py-4 font-medium">Price</th>
+                        <th class="px-6 py-4 font-medium">Quantity</th>
+                        <th class="px-6 py-4 font-medium">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-border">
+
+                    <?php foreach($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
+
+                        <tr class="hover:bg-background/40 transition-colors duration-200">
+
+                            <td class="px-6 py-4">
+                                <span class="font-medium text-text">
+                                    <?= htmlspecialchars($product["name"]) ?>
+                                </span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="text-sm text-muted">
+                                    <?= htmlspecialchars($product["category"]) ?>
+                                </span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="font-medium tabular-nums">
+                                    <?= (float)$product["price"] ?>
+                                </span>
+                                <span class="text-xs text-muted">MAD</span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="font-medium tabular-nums">
+                                    <?= (int)$product["quantity"] ?>
+                                </span>
+                                <span class="text-xs text-muted">units</span>
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <?php if ((int)$product["quantity"] === 0): ?>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-danger/10 text-danger">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-danger"></span>
+                                        Out of Stock
+                                    </span>
+
+                                <?php elseif ((int)$product["quantity"] <= 5): ?>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-warning/10 text-warning">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+                                        Low Stock
+                                    </span>
+
+                                <?php else: ?>
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-success/10 text-success">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                        Available
+                                    </span>
+                                <?php endif; ?>
+                            </td>
+
+                        </tr>
+
+                    <?php endforeach; ?>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+</body>
+</html>
