@@ -1,5 +1,6 @@
 
 <?php
+    session_start();
     $page_title = "Users";
 
     require_once "../config/database.php";

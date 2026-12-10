@@ -1,5 +1,6 @@
 
 <?php
+    session_start();
     $page_title = "Stock";
 
     require_once "../config/database.php";
@@ -137,14 +138,14 @@
 
                             <td class="px-6 py-4">
                                 <span class="font-medium tabular-nums">
-                                    <?php echo (float)$product["price"] ?>
+                                    <?php echo (float) $product["price"] ?>
                                 </span>
                                 <span class="text-xs text-muted">MAD</span>
                             </td>
 
                             <td class="px-6 py-4">
                                 <span class="font-medium tabular-nums">
-                                    <?php echo (int)$product["quantity"] ?>
+                                    <?php echo (int) $product["quantity"] ?>
                                 </span>
                                 <span class="text-xs text-muted">units</span>
                             </td>

@@ -14,7 +14,19 @@ class AuthController
     }
     public function login(string $email, string $password): bool
     {
-        return $this->user->login($email, $password);
+        $user = $this->user->login($email, $password);
+
+        if (! $user) {
+            return false;
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION["user_id"] = $user["id"];
+        $_SESSION["email"]   = $user["email"];
+        $_SESSION["role"]    = $user["role"];
+
+        return true;
     }
     public function logout(): void
     {

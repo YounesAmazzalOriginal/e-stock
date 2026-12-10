@@ -1,4 +1,5 @@
 <?php
+    session_start();
     $page_title = "Edit User";
 
     require_once "../config/database.php";

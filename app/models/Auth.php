@@ -3,22 +3,27 @@ class Auth
 {
     private PDO $conn;
 
-    public function __construct($conn)
+    public function __construct(PDO $conn)
     {
         $this->conn = $conn;
     }
 
     public function signup(string $email, string $password): bool
     {
-        $sql  = "INSERT INTO users (email, password) VALUES (?, ?)";
+        $sql = "INSERT INTO users (email, password, role) VALUES (?, ?, ?)";
+
         $stmt = $this->conn->prepare($sql);
 
-        return $stmt->execute([$email, password_hash($password, PASSWORD_DEFAULT)]);
+        return $stmt->execute([
+            $email,
+            password_hash($password, PASSWORD_DEFAULT),
+            "Employee",
+        ]);
     }
 
-    public function login(string $email, string $password): bool
+    public function login(string $email, string $password): array | false
     {
-        $sql = "SELECT email, password FROM users WHERE email = ?";
+        $sql = "SELECT id, email, password, role FROM users WHERE email = ?";
 
         $stmt = $this->conn->prepare($sql);
         $stmt->execute([$email]);
@@ -26,8 +31,9 @@ class Auth
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user["password"])) {
-            return true;
+            return $user;
         }
+
         return false;
     }
 
