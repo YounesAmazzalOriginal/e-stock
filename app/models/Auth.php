@@ -8,6 +8,16 @@ class Auth
         $this->conn = $conn;
     }
 
+    public function getByEmail(string $email): array | false
+    {
+        $sql = "SELECT id, email, password, role FROM users WHERE email = ?";
+
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute([$email]);
+
+        return $stmt->fetch();
+    }
+
     public function signup(string $email, string $password): bool
     {
         $sql = "INSERT INTO users (email, password, role) VALUES (?, ?, ?)";

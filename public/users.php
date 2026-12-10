@@ -93,7 +93,9 @@
             <th class="px-6 py-4 font-semibold">ID</th>
             <th class="px-6 py-4 font-semibold">Email</th>
             <th class="px-6 py-4 font-semibold">Role</th>
+            <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
             <th class="px-6 py-4 font-semibold text-center">Actions</th>
+            <?php endif; ?>
         </tr>
 
         <?php foreach ($userController->index() as $user): ?>
@@ -117,6 +119,7 @@
                 </span>
             </td>
 
+            <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
             <td class="px-6 py-4">
                 <div class="flex items-center justify-center gap-3">
                     <form method="post" action="user-edit.php">
@@ -134,6 +137,7 @@
                     </form>
                 </div>
             </td>
+            <?php endif; ?>
         </tr>
         <?php endforeach; ?>
     </table>

@@ -67,8 +67,9 @@
         ]);
     }
 
-    public function getCategoryStats() : array {
-        $sql = "SELECT category,SUM(quantity) AS total_quantity FROM products GROUP BY category";
+    public function getCategoryStats(): array
+    {
+        $sql  = "SELECT category,SUM(quantity) AS total_quantity FROM products GROUP BY category";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);

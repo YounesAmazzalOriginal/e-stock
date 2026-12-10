@@ -10,9 +10,10 @@ class Stock
 
     public function getAll(): array
     {
-        $sql  = "SELECT * FROM products";
+        $sql  = "SELECT * FROM products ORDER BY id DESC";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
+
         return $stmt->fetchAll();
     }
     public function getByProductId(int $productId): array | false
@@ -62,19 +63,18 @@ class Stock
 
     public function getFilteredProducts(string $name, string $category, string $sort): array
     {
-        $sql = "SELECT * FROM products WHERE 1=1";
+        $sql    = "SELECT * FROM products WHERE 1=1";
         $params = [];
 
         if ($name !== "") {
-            $sql .= " AND name LIKE ?";
-            $params[] = "%$name%";
+            $sql      .= " AND name LIKE ?";
+            $params[]  = "%$name%";
         }
 
         if ($category !== "") {
-            $sql .= " AND category = ?";
-            $params[] = $category;
+            $sql      .= " AND category = ?";
+            $params[]  = $category;
         }
-
 
         if ($sort === "price_asc") {
             $sql .= " ORDER BY price ASC";

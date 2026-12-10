@@ -119,6 +119,11 @@
         >
             Search
         </button>
+        <a href="stock.php"
+            class="px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
+        >
+            Reset
+        </a>
 
     </form>
 
@@ -139,6 +144,7 @@
 
                 <thead>
                     <tr class="bg-background/50 text-muted text-xs uppercase tracking-wider">
+                        <th class="px-6 py-4 font-medium">Id</th>
                         <th class="px-6 py-4 font-medium">Product</th>
                         <th class="px-6 py-4 font-medium">Category</th>
                         <th class="px-6 py-4 font-medium">Price</th>
@@ -153,9 +159,15 @@
 
                 <tbody class="divide-y divide-border">
 
-                    <?php foreach ($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
+                    <?php foreach ($stockController->index($search_stock, $category_filter, $sort_stock) as $product): ?>
 
                         <tr class="hover:bg-background/40 transition-colors duration-200">
+
+                            <td class="px-6 py-4">
+                                <span class="font-medium text-text">
+                                    <?php echo htmlspecialchars($product["id"]) ?>
+                                </span>
+                            </td>
 
                             <td class="px-6 py-4">
                                 <span class="font-medium text-text">

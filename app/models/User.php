@@ -10,7 +10,7 @@ class User
 
     public function getAll(): array
     {
-        $sql  = "SELECT id, email, role FROM users ORDER BY FIELD(role, 'Admin','Manager','Employee')";
+        $sql  = "SELECT id, email, role FROM users ORDER BY id DESC";
         $stmt = $this->conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll();

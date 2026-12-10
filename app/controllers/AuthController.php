@@ -8,9 +8,29 @@ class AuthController
         $this->user = new Auth($conn);
     }
 
+    public function getByEmail(string $email): array | false
+    {
+        return $this->user->getByEmail($email);
+    }
+
     public function signup(string $email, string $password): bool
     {
-        return $this->user->signup($email, $password);
+        $success = $this->user->signup($email, $password);
+
+        if ($success) {
+            $user = $this->user->getByEmail($email);
+
+            if ($user) {
+                session_regenerate_id(true);
+
+                $_SESSION["user_id"] = $user["id"];
+                $_SESSION["email"]   = $user["email"];
+                $_SESSION["role"]    = $user["role"];
+            }
+
+        }
+
+        return $success;
     }
     public function login(string $email, string $password): bool
     {
