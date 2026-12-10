@@ -32,6 +32,12 @@
     // $stockController   = new StockController($conn);
     $userController = new UserController($conn);
 
+    $roles = [
+    "Admin"    => count($userController->getUsersByRole("Admin")),
+    "Manager"  => count($userController->getUsersByRole("Manager")),
+    "Employee" => count($userController->getUsersByRole("Employee")),
+    ];
+
     if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET["user_id"])) {
     $user_id = (int) $_GET["user_id"];
     $userController->delete($user_id);
@@ -41,10 +47,16 @@
     }
 ?>
 
+<script>
+    const roles = <?php echo json_encode($roles); ?>;
+</script>
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <?php require_once "../includes/head.php"; ?>
+    <script defer src="assets/js/users.js"></script>
 </head>
 <body class="bg-background text-text">
     <?php include_once "../includes/nav.php"; ?>
@@ -65,9 +77,17 @@
                 Admins: <?php echo count($userController->getUsersByRole("Admin")); ?>
             </h1>
         </div>
+
+        <select name="" id="visualisation_type"
+            class="bg-surface border border-border text-text text-sm rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all cursor-pointer hover:border-primary/50"
+        >
+            <option value="users_table">Users table</option>
+            <option value="users_graph">Users graph</option>
+        </select>
     </section>
 
-    <table class="w-[80%] mx-auto mt-10 text-left border-collapse overflow-hidden rounded-xl bg-surface shadow-lg">
+
+    <table id="users_table" class="w-[80%] mx-auto mt-10 text-left border-collapse overflow-hidden rounded-xl bg-surface shadow-lg">
         <tr class="bg-[#252C3A] text-muted uppercase text-xs tracking-wider">
             <th class="px-6 py-4 font-semibold">ID</th>
             <th class="px-6 py-4 font-semibold">Email</th>
@@ -98,9 +118,12 @@
 
             <td class="px-6 py-4">
                 <div class="flex items-center justify-center gap-3">
-                    <!-- <button class="text-warning text-xs font-medium border border-warning/40 rounded-lg px-3 py-2 hover:bg-warning/10 transition-colors">
-                        Edit
-                    </button> -->
+                    <form method="post" action="user-edit.php">
+                        <input type="hidden" name="user_id" value="<?php echo $user["id"] ?>">
+                        <button type="submit" class="text-warning text-xs font-medium border border-warning/40 rounded-lg px-3 py-2 hover:bg-warning/10 transition-colors">
+                            Edit
+                        </button>
+                    </form>
 
                     <form method="get">
                         <input type="hidden" name="user_id" value="<?php echo $user["id"] ?>">
@@ -114,5 +137,8 @@
         <?php endforeach; ?>
     </table>
 
+    <div id="users_graph" class="hidden w-[80%] mx-auto mt-10 h-80 text-left overflow-hidden rounded-xl bg-surface shadow-lg p-6">
+        <canvas id="category_stats"></canvas>
+    </div>
 </body>
 </html>

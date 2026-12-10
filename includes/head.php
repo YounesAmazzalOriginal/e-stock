@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
-    <?= htmlspecialchars($page_title ?? "E-Stock Pro") ?> | E-Stock Pro
+    <?php echo htmlspecialchars($page_title ?? "E-Stock Pro") ?> | E-Stock Pro
 </title>
 
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -27,7 +27,6 @@
 
 <!-- javascript -->
 <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
-<script defer src="assets/js/dashboard.js"></script>
 
 <!-- Favicon -->
 <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/5166/5166961.png">

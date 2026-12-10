@@ -42,6 +42,7 @@
 <html lang="fr">
 <head>
     <?php require_once "../includes/head.php"; ?>
+    <script defer src="assets/js/dashboard.js"></script>
 </head>
 <body class="bg-background text-text">
     <?php include_once "../includes/nav.php"; ?>
@@ -58,8 +59,8 @@
         <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Stock: <?php
-                    echo array_sum(array_column($stockController->index(), "quantity"));
-                ?>
+                                 echo array_sum(array_column($stockController->index(), "quantity"));
+                             ?>
             </h1>
         </div>
 
@@ -91,7 +92,7 @@
         </div>
 
     </section>
-    
+
 
 </body>
 </html>
