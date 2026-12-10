@@ -28,16 +28,44 @@
     $conn = $database->getConnection();
 
     // Controllers
-    $authController    = new AuthController($conn);
+    // $authController    = new AuthController($conn);
     $productController = new ProductController($conn);
     $stockController   = new StockController($conn);
-    $userController    = new UserController($conn);
+    // $userController    = new UserController($conn);
 
     // Search
     $search_stock    = $_GET["search_stock"] ?? "";
     $category_filter = $_GET["category_filter"] ?? "";
     $sort_stock      = $_GET["sort_stock"] ?? "";
 
+    // Update quantity
+    if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["quantity"])) {
+    $quantity   = (int) $_GET["quantity"];
+    $product_id = (int) $_GET["product_id"];
+
+    $stockController->updateQuantity($product_id, $quantity);
+
+    header("Location: stock.php");
+    exit;
+    }
+
+    // Manage products
+    if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["product_id"], $_GET["action"])) {
+
+    $product_id = (int) $_GET["product_id"];
+    $action     = $_GET["action"];
+
+    if ($action === "delete") {
+        $productController->delete($product_id);
+
+        header("Location: stock.php");
+        exit;
+    }
+
+    // if ($action === "edit") {
+    //     $product = $productController->show($product_id);
+    // }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -93,6 +121,7 @@
         </button>
 
     </form>
+
     <div class="w-[90%] mx-auto mt-10 bg-surface border border-border rounded-xl overflow-hidden">
         <div class="px-6 py-5 border-b border-border flex items-center justify-between">
             <div>
@@ -115,6 +144,10 @@
                         <th class="px-6 py-4 font-medium">Price</th>
                         <th class="px-6 py-4 font-medium">Quantity</th>
                         <th class="px-6 py-4 font-medium">Status</th>
+                        <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
+                        <th class="px-6 py-4 font-medium">Quantity</th>
+                        <th class="px-6 py-4 font-medium">Action</th>
+                        <?php endif; ?>
                     </tr>
                 </thead>
 
@@ -170,6 +203,51 @@
                                     </span>
                                 <?php endif; ?>
                             </td>
+
+                            <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center gap-3">
+                                    <form method="get" class="flex items-center gap-2">
+                                        <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
+                                        <input
+                                            class="w-24 bg-background border border-border text-text text-sm rounded-lg px-3 py-2 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition"
+                                            type="number"
+                                            name="quantity"
+                                            min="0"
+                                            placeholder="Qty"
+                                            value="<?php echo $product["quantity"] ?>"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition duration-200"
+                                        >
+                                            Apply
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td class="flex items-center gap-2">
+                                <!-- <form action="" method="get">
+                                    <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
+                                    <input type="hidden" name="action" value="edit">
+
+                                    <button class="px-4 py-2 text-sm font-medium text-blue-400 bg-blue-400/10 hover:bg-blue-400/20 rounded-lg transition duration-200">
+                                        <i class="fa-solid fa-pen-to-square mr-1"></i>
+                                        Edit
+                                    </button>
+                                </form> -->
+
+                                <form action="" method="get">
+                                    <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button class="px-4 py-2 text-sm font-medium text-red-400 bg-red-400/10 hover:bg-red-400/20 rounded-lg transition duration-200">
+                                        <i class="fa-solid fa-trash mr-1"></i>
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                            <?php endif; ?>
 
                         </tr>
 
