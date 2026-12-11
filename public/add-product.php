@@ -47,6 +47,9 @@
     $quantity = (int) htmlspecialchars($_POST["quantity"]);
 
     $productController->create($name, $category, $price, $quantity);
+
+    header("Location: stock.php");
+    exit;
     }
 ?>
 

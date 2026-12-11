@@ -37,6 +37,11 @@
     $search_stock    = $_GET["search_stock"] ?? "";
     $category_filter = $_GET["category_filter"] ?? "";
     $sort_stock      = $_GET["sort_stock"] ?? "";
+    $products        = $stockController->getFilteredProducts(
+    $search_stock,
+    $category_filter,
+    $sort_stock
+    );
 
     // Update quantity
     if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["quantity"])) {
@@ -159,8 +164,7 @@
 
                 <tbody class="divide-y divide-border">
 
-                    <?php foreach ($stockController->index($search_stock, $category_filter, $sort_stock) as $product): ?>
-
+                    <?php foreach ($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
                         <tr class="hover:bg-background/40 transition-colors duration-200">
 
                             <td class="px-6 py-4">

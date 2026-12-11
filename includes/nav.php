@@ -4,7 +4,6 @@
     <div class="flex gap-10 items-center">
         <a href="index.php">Dashboard</a>
         <a href="stock.php">Stock</a>
-        <a href="users.php">Users</a>
 
         <?php if (! isset($_SESSION["user_id"])): ?>
 
@@ -14,7 +13,8 @@
         <?php else: ?>
             <!-- admin -->
             <?php if ($_SESSION["role"] == "Admin"): ?>
-            <a href="add_product.php">Add product</a>
+            <a class="text-primary" href="add-product.php">Add product</a>
+            <a class="text-primary" href="users.php">Users</a>
             <?php endif; ?>
 
             <div class="flex items-center gap-4">
