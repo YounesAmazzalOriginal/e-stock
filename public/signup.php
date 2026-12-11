@@ -65,8 +65,8 @@
         class="w-full max-w-md mx-auto mt-10 bg-surface border border-border rounded-2xl p-8 flex flex-col gap-5 shadow-xl">
 
         <div class="flex flex-col gap-2 mb-3">
-            <h1 class="text-2xl font-bold text-text">Welcome back</h1>
-            <p class="text-muted text-sm">Login to your E-Stock Pro account.</p>
+            <h1 class="text-2xl font-bold text-text">Create your account</h1>
+            <p class="text-muted text-sm">Join E-Stock Pro and start managing your inventory.</p>
         </div>
 
         <div class="flex flex-col gap-2">
@@ -91,10 +91,6 @@
                 class="w-full bg-background border border-border rounded-lg px-4 py-3 text-text text-sm outline-none transition-all placeholder:text-muted/50 user-invalid:border-danger user-valid:border-success focus:border-primary focus:ring-2 focus:ring-primary/20"
                 required
             />
-        </div>
-
-        <div class="flex flex-col gap-2">
-            <label for="role" class="text-sm font-medium text-text">Role (Employee)</label>
         </div>
 
         <button

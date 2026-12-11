@@ -2,12 +2,12 @@ const category_stats_canvas = document.getElementById("category_stats");
 const graph_type = document.getElementById("graph_type");
 
 const categoryColors = [
-    "#64748B", "#A78BFA", "#C08470", "#5F9EA0",
-    "#D4A373", "#818CF8", "#A3A380", "#D17B88",
-    "#6B8E9B", "#B39DDB", "#C9A66B", "#7D9B76",
-    "#B07D62", "#7293A8", "#A68A9D", "#9C8C6D",
-    "#568F87", "#D18F70", "#7C83A8", "#A4B494",
-    "#C17C8A", "#8D78A8", "#B5A089", "#668C99"
+    "#EC4899", "#F43F5E", "#EF4444", "#F97316",
+    "#F59E0B", "#EAB308", "#84CC16", "#22C55E",
+    "#10B981", "#14B8A6", "#06B6D4", "#0EA5E9",
+    "#6366F1", "#8B5CF6", "#A855F7", "#D946EF",
+    "#3B82F6", "#4F46E5", "#7C3AED", "#C026D3",
+    "#DB2777", "#EA580C", "#65A30D", "#0D9488"
 ];
 
 let chart;

@@ -33,6 +33,8 @@
     $stockController   = new StockController($conn);
     $userController    = new UserController($conn);
 
+    require_once "../app/helpers/Permission.php";
+    Permission::load();
     //
 
     if ($_SESSION["role"] !== "Admin") {

@@ -15,6 +15,13 @@
     require_once "../app/controllers/StockController.php";
     require_once "../app/controllers/UserController.php";
 
+    require_once "../app/helpers/Permission.php";
+    Permission::load();
+    if (! Permission::can("manage_users")) {
+    header("Location: index.php");
+    exit;
+    }
+
     // Database connection
     $database = new Database(
     "localhost",
@@ -39,7 +46,12 @@
     "Employee" => count($userController->getUsersByRole("Employee")),
     ];
 
+    // Delete user
     if ($_SERVER["REQUEST_METHOD"] == "GET" && isset($_GET["user_id"])) {
+    if (! Permission::can("manage_users")) {
+        header("Location: index.php");
+        exit;
+    }
     $user_id = (int) $_GET["user_id"];
     $userController->delete($user_id);
 

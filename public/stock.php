@@ -15,6 +15,9 @@
     require_once "../app/controllers/StockController.php";
     require_once "../app/controllers/UserController.php";
 
+    require_once "../app/helpers/Permission.php";
+    Permission::load();
+
     // Database connection
     $database = new Database(
     "localhost",
@@ -45,6 +48,12 @@
 
     // Update quantity
     if ($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET["quantity"])) {
+
+    if (! Permission::can("adjust_quantity")) {
+        header("Location: stock.php");
+        exit;
+    }
+
     $quantity   = (int) $_GET["quantity"];
     $product_id = (int) $_GET["product_id"];
 
@@ -61,16 +70,23 @@
     $action     = $_GET["action"];
 
     if ($action === "delete") {
+
+        if (! Permission::can("delete_product")) {
+            header("Location: stock.php");
+            exit;
+        }
+
         $productController->delete($product_id);
 
         header("Location: stock.php");
         exit;
     }
+    }
 
     // if ($action === "edit") {
     //     $product = $productController->show($product_id);
     // }
-    }
+    // };
 ?>
 
 <!DOCTYPE html>
@@ -133,6 +149,16 @@
     </form>
 
     <div class="w-[90%] mx-auto mt-10 bg-surface border border-border rounded-xl overflow-hidden">
+        <div class="flex py-4 px-6 items-center justify-between mb-6">
+            <h2 class="text-xl font-bold">Stock Management</h2>
+
+            <a href="export.php"
+            class="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition">
+                <i class="fa-solid fa-file-csv"></i>
+                Export CSV
+            </a>
+        </div>
+
         <div class="px-6 py-5 border-b border-border flex items-center justify-between">
             <div>
                 <h2 class="text-lg font-semibold">Inventory</h2>
@@ -155,9 +181,12 @@
                         <th class="px-6 py-4 font-medium">Price</th>
                         <th class="px-6 py-4 font-medium">Quantity</th>
                         <th class="px-6 py-4 font-medium">Status</th>
-                        <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
-                        <th class="px-6 py-4 font-medium">Quantity</th>
-                        <th class="px-6 py-4 font-medium">Action</th>
+                        <?php if (Permission::can("adjust_quantity")): ?>
+                            <th class="px-6 py-4 font-medium">Quantity</th>
+                        <?php endif; ?>
+
+                        <?php if (Permission::can("delete_product")): ?>
+                            <th class="px-6 py-4 font-medium">Action</th>
                         <?php endif; ?>
                     </tr>
                 </thead>
@@ -220,7 +249,7 @@
                                 <?php endif; ?>
                             </td>
 
-                            <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "Admin"): ?>
+                            <?php if (Permission::can("adjust_quantity")): ?>
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
                                     <form method="get" class="flex items-center gap-2">
@@ -254,6 +283,7 @@
                                     </button>
                                 </form> -->
 
+                                <?php if (Permission::can("delete_product")): ?>
                                 <form action="" method="get">
                                     <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
                                     <input type="hidden" name="action" value="delete">
@@ -262,6 +292,7 @@
                                         Delete
                                     </button>
                                 </form>
+                                <?php endif; ?>
                             </td>
                             <?php endif; ?>
 

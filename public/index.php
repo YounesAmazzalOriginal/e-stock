@@ -15,6 +15,9 @@
     require_once "../app/controllers/StockController.php";
     require_once "../app/controllers/UserController.php";
 
+    require_once "../app/helpers/Permission.php";
+    Permission::load();
+
     // Database connection
     $database = new Database(
     "localhost",
