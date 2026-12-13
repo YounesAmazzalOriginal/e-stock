@@ -1,35 +1,35 @@
-<nav class="bg-surface text-text flex items-center w-full justify-between px-10 py-6">
-    <a class="text-xl font-bold" href="index.php">E-Stock Pro</a>
+<nav class="bg-surface text-text w-full px-5 md:px-10 py-4 md:py-6">
+    <div class="flex items-center justify-between">
+        <a class="text-xl font-bold" href="index.php">E-Stock Pro</a>
 
-    <div class="flex gap-10 items-center">
-        <a href="index.php">Dashboard</a>
-        <a href="stock.php">Stock</a>
+        <!-- Bouton burger (mobile uniquement) -->
+        <button id="nav-toggle" type="button"
+                class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg border border-primary/30 text-primary"
+                aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
+            <i id="nav-icon" class="fa-solid fa-bars"></i>
+        </button>
 
-        <?php if (! isset($_SESSION["user_id"])): ?>
+        <!-- Menu desktop -->
+        <div class="hidden md:flex gap-10 items-center">
+            <?php include __DIR__ . '/nav-links.php'; ?>
+        </div>
+    </div>
 
-            <a href="login.php">Login</a>
-            <a href="signup.php">Signup</a>
-
-        <?php else: ?>
-            <!-- admin -->
-            <?php if ($_SESSION["role"] == "Admin"): ?>
-            <a class="text-primary" href="add-product.php">Add product</a>
-            <a class="text-primary" href="users.php">Users</a>
-            <?php endif; ?>
-
-            <div class="flex items-center gap-4">
-                <p class="px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 text-xs font-semibold tracking-wide uppercase">
-                    <?php echo htmlspecialchars($_SESSION["role"]); ?>
-                </p>
-
-
-                <a href="logout.php"
-                class="w-7 h-7 rounded-full text-primary flex items-center justify-center
-                font-bold border border-primary text-[12px]">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </a>
-            </div>
-
-        <?php endif; ?>
+    <!-- Menu mobile -->
+    <div id="nav-menu" class="hidden md:hidden mt-4 flex-col gap-4 border-t border-primary/10 pt-4">
+        <?php include __DIR__ . '/nav-links.php'; ?>
     </div>
 </nav>
+
+<script>
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    const icon = document.getElementById('nav-icon');
+
+    toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        menu.classList.toggle('flex', open);
+        toggle.setAttribute('aria-expanded', open);
+        icon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+</script>

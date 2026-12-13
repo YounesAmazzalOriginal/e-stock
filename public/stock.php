@@ -1,4 +1,3 @@
-
 <?php
     session_start();
     $page_title = "Stock";
@@ -98,10 +97,10 @@
     <?php include_once "../includes/nav.php"; ?>
 
 
-    <form method="get" class="bg-surface p-5 rounded-xl mt-8 mx-auto flex flex-wrap items-center gap-4 w-[90%]">
+    <form method="get" class="bg-surface p-4 md:p-5 rounded-xl mt-6 md:mt-8 mx-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 md:gap-4 w-[90%]">
 
         <!-- Search -->
-        <div class="relative flex-1 min-w-52">
+        <div class="relative w-full sm:flex-1 sm:min-w-52">
             <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted"></i>
 
             <input
@@ -116,7 +115,7 @@
         <!-- Category Filter -->
         <select
             name="category_filter"
-            class="bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
+            class="w-full sm:w-auto bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
 
         >
             <option value="">All Categories</option>
@@ -127,7 +126,7 @@
 
         <select
             name="sort_stock"
-            class="bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
+            class="w-full sm:w-auto bg-background border border-border rounded-lg px-4 py-3 outline-none focus:border-primary"
         >
             <option value="">Sort By</option>
             <option value="price_asc">Price: Low to High</option>
@@ -136,30 +135,30 @@
 
         <button
             type="submit"
-            class="px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
+            class="w-full sm:w-auto px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
         >
             Search
         </button>
         <a href="stock.php"
-            class="px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
+            class="w-full sm:w-auto text-center px-4 py-3 rounded-lg border border-border text-muted hover:text-text hover:border-primary transition"
         >
             Reset
         </a>
 
     </form>
 
-    <div class="w-[90%] mx-auto mt-10 bg-surface border border-border rounded-xl overflow-hidden">
-        <div class="flex py-4 px-6 items-center justify-between mb-6">
+    <div class="w-[90%] mx-auto mt-6 md:mt-10 mb-10 bg-surface border border-border rounded-xl overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 px-4 md:px-6 mb-2 md:mb-6">
             <h2 class="text-xl font-bold">Stock Management</h2>
 
             <a href="export.php"
-            class="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition">
+            class="flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:opacity-90 transition">
                 <i class="fa-solid fa-file-csv"></i>
                 Export CSV
             </a>
         </div>
 
-        <div class="px-6 py-5 border-b border-border flex items-center justify-between">
+        <div class="px-4 md:px-6 py-5 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-lg font-semibold">Inventory</h2>
                 <p class="text-sm text-muted mt-1">Manage and monitor your products</p>
@@ -170,10 +169,10 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+        <div class="md:overflow-x-auto">
+            <table class="w-full text-left border-collapse block md:table">
 
-                <thead>
+                <thead class="hidden md:table-header-group">
                     <tr class="bg-background/50 text-muted text-xs uppercase tracking-wider">
                         <th class="px-6 py-4 font-medium">Id</th>
                         <th class="px-6 py-4 font-medium">Product</th>
@@ -191,44 +190,48 @@
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-border">
+                <tbody class="block md:table-row-group divide-y divide-border">
 
                     <?php foreach ($stockController->getFilteredProducts($search_stock, $category_filter, $sort_stock) as $product): ?>
-                        <tr class="hover:bg-background/40 transition-colors duration-200">
+                        <tr class="block md:table-row p-4 md:p-0 hover:bg-background/40 transition-colors duration-200">
 
-                            <td class="px-6 py-4">
+                            <td data-label="Id" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <span class="font-medium text-text">
                                     <?php echo htmlspecialchars($product["id"]) ?>
                                 </span>
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td data-label="Product" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <span class="font-medium text-text">
                                     <?php echo htmlspecialchars($product["name"]) ?>
                                 </span>
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td data-label="Category" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <span class="text-sm text-muted">
                                     <?php echo htmlspecialchars($product["category"]) ?>
                                 </span>
                             </td>
 
-                            <td class="px-6 py-4">
-                                <span class="font-medium tabular-nums">
-                                    <?php echo (float) $product["price"] ?>
-                                </span>
-                                <span class="text-xs text-muted">MAD</span>
+                            <td data-label="Price" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
+                                <div>
+                                    <span class="font-medium tabular-nums">
+                                        <?php echo (float) $product["price"] ?>
+                                    </span>
+                                    <span class="text-xs text-muted">MAD</span>
+                                </div>
                             </td>
 
-                            <td class="px-6 py-4">
-                                <span class="font-medium tabular-nums">
-                                    <?php echo (int) $product["quantity"] ?>
-                                </span>
-                                <span class="text-xs text-muted">units</span>
+                            <td data-label="Quantity" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
+                                <div>
+                                    <span class="font-medium tabular-nums">
+                                        <?php echo (int) $product["quantity"] ?>
+                                    </span>
+                                    <span class="text-xs text-muted">units</span>
+                                </div>
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td data-label="Status" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <?php if ((int) $product["quantity"] === 0): ?>
                                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-danger/10 text-danger">
                                         <span class="w-1.5 h-1.5 rounded-full bg-danger"></span>
@@ -250,12 +253,12 @@
                             </td>
 
                             <?php if (Permission::can("adjust_quantity")): ?>
-                            <td class="px-6 py-4">
+                            <td data-label="Adjust" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <div class="flex items-center gap-3">
                                     <form method="get" class="flex items-center gap-2">
                                         <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
                                         <input
-                                            class="w-24 bg-background border border-border text-text text-sm rounded-lg px-3 py-2 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition"
+                                            class="w-20 sm:w-24 bg-background border border-border text-text text-sm rounded-lg px-3 py-2 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition"
                                             type="number"
                                             name="quantity"
                                             min="0"
@@ -272,7 +275,7 @@
                                     </form>
                                 </div>
                             </td>
-                            <td class="flex items-center gap-2">
+                            <td data-label="Action" class="flex md:table-cell items-center justify-between gap-4 py-2 md:px-6 md:py-4 before:content-[attr(data-label)] before:text-xs before:uppercase before:font-medium before:text-muted md:before:hidden">
                                 <!-- <form action="" method="get">
                                     <input type="hidden" name="product_id" value="<?php echo $product["id"] ?>">
                                     <input type="hidden" name="action" value="edit">

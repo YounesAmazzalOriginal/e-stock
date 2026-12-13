@@ -1,6 +1,7 @@
 
 <?php
     session_start();
+
     $page_title = "Home";
 
     require_once "../config/database.php";
@@ -52,15 +53,15 @@
     <?php include_once "../includes/nav.php"; ?>
 
 
-    <section class="flex flex-wrap items-center justify-center gap-10 mt-10">
+    <section class="flex flex-wrap items-center justify-center gap-6 md:gap-10 mt-6 md:mt-10 px-4 md:px-10 pb-10">
 
-        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
+        <div class="bg-surface w-full sm:w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Products: <?php echo count($productController->index()); ?>
             </h1>
         </div>
 
-        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
+        <div class="bg-surface w-full sm:w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Stock: <?php
                                  echo array_sum(array_column($stockController->index(), "quantity"));
@@ -68,18 +69,18 @@
             </h1>
         </div>
 
-        <div class="bg-surface w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
+        <div class="bg-surface w-full sm:w-80 px-6 py-4 flex flex-col gap-6 rounded-xl border-l-2 border-primary">
             <h1>
                 Total Users: <?php echo count($userController->index()); ?>
             </h1>
         </div>
 
-        <div class="bg-surface basis-full md:basis-[80%] lg:basis-[80%] px-5 md:px-10 py-4 flex flex-col gap-6 rounded-xl">
-            <div class="flex items-center justify-between">
+        <div class="bg-surface basis-full lg:basis-[80%] px-4 sm:px-5 md:px-10 py-4 flex flex-col gap-6 rounded-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h1>Categories & quantities</h1>
                 <select
                     id="graph_type"
-                    class="bg-background w-fit border border-border rounded-lg px-4 py-3 text-sm outline-none"
+                    class="bg-background w-full sm:w-fit border border-border rounded-lg px-4 py-3 text-sm outline-none"
                 >
                     <option value="bar">Bar</option>
                     <option value="line">Line</option>
@@ -90,7 +91,7 @@
                 </select>
             </div>
 
-            <div class="w-full h-64 md:h-80">
+            <div class="relative w-full h-64 md:h-80">
                 <canvas id="category_stats"></canvas>
             </div>
         </div>

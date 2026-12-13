@@ -1,9 +1,9 @@
 
-CREATE DATABASE stock_db
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_unicode_ci;
+-- CREATE DATABASE stock_db
+-- CHARACTER SET utf8mb4
+-- COLLATE utf8mb4_unicode_ci;
 
-USE stock_db;
+-- USE stock_db;
 
 -- Table users
 CREATE TABLE users (
